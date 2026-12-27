@@ -1,0 +1,37 @@
+name: Multi-Cloud AI FinOps Guardrails CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-test:
+    name: Policy, IaC, FOCUS Normalizer & Hygiene Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate Policies, Terraform Guardrails, Schemas & Repo Hygiene
+        run: python3 scripts/validate_repo.py
+
+      - name: Run FOCUS Normalizer & Anomaly Unit Tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Smoke Test FOCUS Multi-Cloud AI Normalizer CLI
+        run: >
+          python3 scripts/focus_ai_normalizer.py
+          --azure examples/azure_ai_usage.csv
+          --gcp examples/gcp_vertex_usage.csv
+          --huawei examples/huawei_modelarts_usage.csv
+          --budgets examples/multicloud_budgets.json
