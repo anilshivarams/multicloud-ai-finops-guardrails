@@ -1,0 +1,25 @@
+{
+  "currency": "USD",
+  "period": "2026-12",
+  "note": "Synthetic sample monthly budgets for multi-cloud AI FinOps demonstration.",
+  "cost_centers": {
+    "cc-1010": {
+      "owner_team": "cx-platform",
+      "monthly_budget_usd": 1500,
+      "warning_pct": 70,
+      "critical_pct": 90
+    },
+    "cc-2040": {
+      "owner_team": "risk-analytics",
+      "monthly_budget_usd": 1600,
+      "warning_pct": 70,
+      "critical_pct": 90
+    },
+    "cc-3080": {
+      "owner_team": "supply-ai",
+      "monthly_budget_usd": 2000,
+      "warning_pct": 70,
+      "critical_pct": 90
+    }
+  }
+}

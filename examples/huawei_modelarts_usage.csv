@@ -1,0 +1,8 @@
+bill_date,cloud_service,tag_cost_center,tag_ai_workload,tag_owner_team,tag_environment,model_flavor,input_tokens,output_tokens,gpu_hours,gpu_util_pct,effective_amount_usd
+2026-12-01,ModelArts,cc-3080,catalog-vision-tagging,supply-ai,prod,pangu-cv-v3,0,0,24.0,78.4,312.00
+2026-12-02,ModelArts,cc-3080,catalog-vision-tagging,supply-ai,prod,pangu-cv-v3,0,0,24.0,81.2,312.00
+2026-12-03,ModelArts,cc-3080,catalog-vision-tagging,supply-ai,prod,pangu-cv-v3,0,0,24.0,76.0,312.00
+2026-12-04,ModelArts,cc-3080,catalog-vision-tagging,supply-ai,prod,pangu-cv-v3,0,0,24.0,79.5,312.00
+2026-12-05,ModelArts,cc-3080,catalog-vision-tagging,supply-ai,prod,pangu-cv-v3,0,0,24.0,82.1,312.00
+2026-12-06,ModelArts,cc-3080,demand-forecast-tuning,supply-ai,nonprod,modelarts.p3.2xlarge,0,0,24.0,4.2,264.00
+2026-12-07,ModelArts,,adhoc-notebook,supply-ai,sandbox,modelarts.p3.large,0,0,10.0,11.0,85.00

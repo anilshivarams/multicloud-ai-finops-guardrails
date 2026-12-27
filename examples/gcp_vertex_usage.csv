@@ -1,0 +1,8 @@
+usage_date,service_name,label_cost_center,label_ai_workload,label_owner_team,label_environment,model_name,prompt_tokens,completion_tokens,accelerator_hours,avg_utilization_pct,cost_usd
+2026-12-01,Vertex AI,cc-2040,fraud-feature-scoring,risk-analytics,prod,gemini-2.5-pro,22000000,5100000,0,0,240.00
+2026-12-02,Vertex AI,cc-2040,fraud-feature-scoring,risk-analytics,prod,gemini-2.5-pro,21500000,4900000,0,0,235.50
+2026-12-03,Vertex AI,cc-2040,fraud-feature-scoring,risk-analytics,prod,gemini-2.5-pro,23100000,5400000,0,0,252.10
+2026-12-04,Vertex AI,cc-2040,fraud-feature-scoring,risk-analytics,prod,gemini-2.5-pro,22400000,5050000,0,0,243.80
+2026-12-05,Vertex AI,cc-2040,fraud-feature-scoring,risk-analytics,prod,gemini-2.5-pro,21900000,4950000,0,0,238.90
+2026-12-06,Vertex AI,cc-1010,multilingual-search,cx-platform,prod,gemini-2.5-flash,65000000,12000000,0,0,145.00
+2026-12-07,Vertex AI,cc-3080,vision-quality-eval,supply-ai,nonprod,custom-vit-l,0,0,16.0,6.5,128.00

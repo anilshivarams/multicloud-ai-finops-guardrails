@@ -1,0 +1,9 @@
+date,service,cost_center,ai_workload,owner_team,environment,model,input_tokens,output_tokens,gpu_hours,utilization_pct,effective_cost_usd
+2026-12-01,Azure OpenAI,cc-1010,customer-support-rag,cx-platform,prod,gpt-4o,18500000,4200000,0,0,155.50
+2026-12-02,Azure OpenAI,cc-1010,customer-support-rag,cx-platform,prod,gpt-4o,19200000,4400000,0,0,162.00
+2026-12-03,Azure OpenAI,cc-1010,customer-support-rag,cx-platform,prod,gpt-4o,18900000,4100000,0,0,157.80
+2026-12-04,Azure OpenAI,cc-1010,customer-support-rag,cx-platform,prod,gpt-4o,19500000,4300000,0,0,163.20
+2026-12-05,Azure OpenAI,cc-1010,customer-support-rag,cx-platform,prod,gpt-4o,18800000,4150000,0,0,158.10
+2026-12-06,Azure OpenAI,cc-1010,customer-support-rag,cx-platform,prod,gpt-4o,98000000,24500000,0,0,912.40
+2026-12-07,Azure AI Foundry,cc-2040,risk-doc-extraction,risk-analytics,prod,gpt-4o-mini,42000000,9800000,0,0,285.00
+2026-12-07,Azure AI Foundry,,unregistered-poc,,sandbox,gpt-4o,6400000,1900000,0,0,94.60
