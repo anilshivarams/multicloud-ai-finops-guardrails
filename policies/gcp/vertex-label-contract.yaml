@@ -1,0 +1,38 @@
+# GCP Vertex AI FinOps Label & API Governance Contract
+# Enforced via CI policy checks and GCP Organization Policy custom constraints.
+# Companion native region Org Policy: policies/gcp/org-policy-vertex-region-and-labels.yaml
+# ISO/IEC 42001:2023 Controls: A.6.2.5, A.9.2, A.9.3
+# ITIL 4 Practices: Service Financial Management, Information Security Management
+
+service: aiplatform.googleapis.com
+enforcementMode: enforce-via-ci-and-org-policy-custom-constraint
+
+approvedApis:
+  - aiplatform.googleapis.com
+  - bigquery.googleapis.com
+  - billingbudgets.googleapis.com
+  - pubsub.googleapis.com
+  - monitoring.googleapis.com
+
+targetResourceTypes:
+  - aiplatform.googleapis.com/Endpoint
+  - aiplatform.googleapis.com/CustomJob
+  - aiplatform.googleapis.com/BatchPredictionJob
+  - aiplatform.googleapis.com/NotebookRuntime
+
+requiredLabels:
+  - key: cost_center
+    pattern: "^cc-[0-9]{4}$"
+    description: "Finance cost-center code mapped to FOCUS 1.2 Tags allocation."
+  - key: ai_workload
+    pattern: "^[a-z0-9-]{3,40}$"
+    description: "Logical AI application or agent workload identifier."
+  - key: owner_team
+    pattern: "^[a-z0-9-]{3,40}$"
+    description: "Accountable engineering or product team."
+  - key: environment
+    allowedValues:
+      - prod
+      - staging
+      - nonprod
+      - sandbox

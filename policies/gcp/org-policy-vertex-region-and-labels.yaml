@@ -1,0 +1,20 @@
+# Native GCP Organization Policy v2 for Vertex AI Data Residency
+# Apply with: gcloud org-policies set-policy policies/gcp/org-policy-vertex-region-and-labels.yaml
+# Scoped to the AI workloads folder and conditioned on Resource Manager tag ai_platform=vertex-ai.
+# Companion FinOps label & API contract: policies/gcp/vertex-label-contract.yaml
+# ISO/IEC 42001:2023 Controls: A.6.2.5, A.9.2, A.9.3
+# ITIL 4 Practices: Service Financial Management, Capacity and Performance Management
+
+name: folders/AI_WORKLOADS_FOLDER_ID/policies/gcp.resourceLocations
+spec:
+  rules:
+    - values:
+        allowedValues:
+          - in:me-central1-locations
+          - in:me-west1-locations
+          - in:europe-west4-locations
+          - in:us-central1-locations
+      condition:
+        expression: "resource.matchTag('ORG_ID/ai_platform', 'vertex-ai')"
+        title: "Scope approved residency regions to Vertex AI tagged projects"
+        description: "Restricts Vertex AI endpoints, training jobs, and billing exports in tagged AI projects to approved data-residency regions."
