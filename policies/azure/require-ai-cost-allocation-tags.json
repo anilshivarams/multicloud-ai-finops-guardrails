@@ -1,0 +1,77 @@
+{
+  "name": "require-ai-cost-allocation-tags",
+  "type": "Microsoft.Authorization/policyDefinitions",
+  "properties": {
+    "displayName": "Require AI Cost Allocation Tags on Azure AI and AKS Resources",
+    "policyType": "Custom",
+    "mode": "Indexed",
+    "description": "Enforces mandatory FinOps cost-allocation tags (cost_center, ai_workload, owner_team, environment) on Azure Cognitive Services, AI Foundry workspaces, and AKS clusters to prevent untagged AI spend.",
+    "metadata": {
+      "version": "1.0.0",
+      "category": "AI FinOps Governance",
+      "focusAlignment": "Cost Allocation & Tagging",
+      "iso42001Control": "A.6.2.5, A.9.2, A.9.3",
+      "itilPractice": "Service Financial Management"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Audit during phased rollout, then enforce Deny in production subscriptions."
+        },
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Deny"
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "anyOf": [
+              {
+                "field": "type",
+                "equals": "Microsoft.CognitiveServices/accounts"
+              },
+              {
+                "field": "type",
+                "equals": "Microsoft.MachineLearningServices/workspaces"
+              },
+              {
+                "field": "type",
+                "equals": "Microsoft.ContainerService/managedClusters"
+              }
+            ]
+          },
+          {
+            "anyOf": [
+              {
+                "field": "tags['cost_center']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['ai_workload']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['owner_team']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['environment']",
+                "exists": "false"
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}
