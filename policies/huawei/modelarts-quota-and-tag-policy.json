@@ -1,0 +1,105 @@
+{
+  "Version": "5.0",
+  "Statement": [
+    {
+      "Sid": "DenyModelArtsCreateWithoutCostCenterTag",
+      "Effect": "Deny",
+      "Action": [
+        "modelarts:notebook:create",
+        "modelarts:trainJob:create",
+        "modelarts:service:create",
+        "modelarts:pool:create"
+      ],
+      "Resource": [
+        "*"
+      ],
+      "Condition": {
+        "Null": {
+          "g:RequestTag/cost_center": "true"
+        }
+      }
+    },
+    {
+      "Sid": "DenyModelArtsCreateWithoutWorkloadTag",
+      "Effect": "Deny",
+      "Action": [
+        "modelarts:notebook:create",
+        "modelarts:trainJob:create",
+        "modelarts:service:create",
+        "modelarts:pool:create"
+      ],
+      "Resource": [
+        "*"
+      ],
+      "Condition": {
+        "Null": {
+          "g:RequestTag/ai_workload": "true"
+        }
+      }
+    },
+    {
+      "Sid": "DenyModelArtsCreateWithoutOwnerTeamTag",
+      "Effect": "Deny",
+      "Action": [
+        "modelarts:notebook:create",
+        "modelarts:trainJob:create",
+        "modelarts:service:create",
+        "modelarts:pool:create"
+      ],
+      "Resource": [
+        "*"
+      ],
+      "Condition": {
+        "Null": {
+          "g:RequestTag/owner_team": "true"
+        }
+      }
+    },
+    {
+      "Sid": "DenyModelArtsCreateWithoutEnvironmentTag",
+      "Effect": "Deny",
+      "Action": [
+        "modelarts:notebook:create",
+        "modelarts:trainJob:create",
+        "modelarts:service:create",
+        "modelarts:pool:create"
+      ],
+      "Resource": [
+        "*"
+      ],
+      "Condition": {
+        "Null": {
+          "g:RequestTag/environment": "true"
+        }
+      }
+    },
+    {
+      "Sid": "DenyUnapprovedHighCostGpuFlavorsInNonProd",
+      "Effect": "Deny",
+      "Action": [
+        "modelarts:notebook:create",
+        "modelarts:trainJob:create",
+        "modelarts:service:create",
+        "modelarts:pool:create"
+      ],
+      "Resource": [
+        "*"
+      ],
+      "Condition": {
+        "StringNotEquals": {
+          "g:RequestTag/environment": [
+            "prod"
+          ]
+        },
+        "StringLike": {
+          "modelarts:Flavor": [
+            "modelarts.p3.8xlarge*",
+            "modelarts.p4.*",
+            "modelarts.bm.gpu.a100*",
+            "modelarts.bm.gpu.h100*"
+          ]
+        }
+      }
+    }
+  ]
+}
