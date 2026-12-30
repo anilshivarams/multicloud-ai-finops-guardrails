@@ -36,3 +36,7 @@ Native billing exports differ across clouds (Azure Cost Management, GCP BigQuery
 - **Daily (Automated CI / Scheduled Job):** Run `focus_ai_normalizer.py` on prior-day billing exports; route anomalies and `CRITICAL`/`BREACH` cost centers to Platform FinOps and team owners.
 - **Weekly (30-Min Platform FinOps Review):** Review idle GPU pools, untagged sandbox spend, and token-per-request efficiency regressions.
 - **Monthly (Executive Chargeback Close):** Publish the Markdown and JSON chargeback reports to Finance and Engineering leadership; calibrate next month's budgets and commitment vs pay-as-you-go mix.
+
+## Pre-Deployment Inference Capacity Planning
+
+For self-hosted multimodal models, `scripts/inference_capacity_planner.py` estimates monthly cost before deployment and filters candidate clouds by data location, GPU quota, replica limits, and budget. It complements the runtime budget alerts above. See [inference capacity planning](inference-capacity-planning.md).

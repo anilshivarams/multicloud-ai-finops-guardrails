@@ -59,6 +59,18 @@ python3 scripts/focus_ai_normalizer.py \
 
 Optional CI gate mode: add `--fail-on-breach` to exit with code `2` whenever any cost center exceeds 100% of its monthly budget, or `--json-out out/report.json --markdown-out out/report.md` to persist artifacts.
 
+## Multimodal Inference Capacity Planning
+
+Before provisioning self-hosted inference, compare colocated serving with independently scaled tokenize, encode, prefill, and decode pools:
+
+```bash
+python3 scripts/inference_capacity_planner.py \
+  --input examples/inference_capacity.json \
+  --fail-if-none
+```
+
+The planner recommends the lowest-cost eligible architecture across all three clouds, including transfer costs, and excludes plans that violate data residency, replica limits, GPU quotas, or the monthly budget. It exits with code `2` under `--fail-if-none` when no plan is eligible and code `1` for invalid input. See [inference capacity planning](docs/inference-capacity-planning.md) for the model and its limitations, inspired by Cloudflare Workers AI's [TEPD disaggregation](https://blog.cloudflare.com/tepd-disaggregation/) (23 Dec 2026).
+
 ## Repository Structure
 
 | Path | Purpose |
@@ -71,9 +83,12 @@ Optional CI gate mode: add `--fail-on-breach` to exit with code `2` whenever any
 | `terraform/gcp-budget/` | `google_billing_budget` scoped to Vertex AI + Pub/Sub notification channel |
 | `terraform/huawei-budget/` | `huaweicloud_ces_alarmrule` + SMN topic for idle and runaway ModelArts GPU pools |
 | `scripts/focus_ai_normalizer.py` | Zero-dependency Python CLI normalizing Azure, GCP, and Huawei Cloud AI usage into FOCUS 1.2 schema |
+| `scripts/inference_capacity_planner.py` | Multi-scenario capacity and cost planner comparing colocated and disaggregated multimodal inference |
 | `scripts/validate_repo.py` | Automated CI validator for JSON, YAML, Python AST, Terraform hygiene, and governance rules |
 | `examples/` | Clearly labeled synthetic multi-cloud AI usage CSVs and cost-center monthly budgets |
 | `tests/test_focus_normalizer.py` | `unittest` suite covering FOCUS 1.2 normalization, budgets, 3-sigma anomalies, untagged & idle GPU spend |
+| `tests/test_inference_capacity_planner.py` | Unit tests for cache-aware sizing, quota optimization, policy constraints, and CLI behavior |
+| `docs/inference-capacity-planning.md` | Capacity model, architecture trade-offs, and rollout guidance for multimodal inference |
 | `docs/architecture.md` | Multi-cloud AI FinOps control-plane architecture and operating cadence |
 | `docs/focus-taxonomy-and-tagging.md` | Unified cross-cloud tagging contract and FinOps FOCUS 1.2 column mapping |
 | `docs/governance-iso42001-itil4.md` | ISO/IEC 42001:2023 Annex A and ITIL 4 Financial & Capacity Management traceability |
@@ -81,7 +96,7 @@ Optional CI gate mode: add `--fail-on-breach` to exit with code `2` whenever any
 
 ## Note on Sample Data
 
-All CSV usage records, cost-center IDs, and budget figures in `examples/` are synthetic demonstration datasets created specifically for this clean-room reference repository.
+All CSV usage records, cost-center IDs, budget figures, and inference capacity and pricing data in `examples/` are synthetic demonstration datasets created specifically for this clean-room reference repository.
 
 ## License
 

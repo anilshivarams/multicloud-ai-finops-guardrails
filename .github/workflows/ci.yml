@@ -35,3 +35,8 @@ jobs:
           --gcp examples/gcp_vertex_usage.csv
           --huawei examples/huawei_modelarts_usage.csv
           --budgets examples/multicloud_budgets.json
+      - name: Smoke Test Inference Capacity Planner CLI
+        run: >
+          python3 scripts/inference_capacity_planner.py
+          --input examples/inference_capacity.json
+          --fail-if-none

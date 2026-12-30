@@ -65,6 +65,15 @@ def check_json_files(errors: list[str]) -> int:
                 ):
                     if req_tag not in null_tag_keys:
                         errors.append(f"{path.name}: missing Null condition for '{req_tag}'")
+        elif path.name == "inference_capacity.json":
+            if str(ROOT / "scripts") not in sys.path:
+                sys.path.insert(0, str(ROOT / "scripts"))
+            from inference_capacity_planner import InputError, evaluate, load_input
+
+            try:
+                evaluate(load_input(path))
+            except InputError as exc:
+                errors.append(f"{path.relative_to(ROOT)}: {exc}")
         elif path.name == "multicloud_budgets.json":
             if "cost_centers" not in data or not data["cost_centers"]:
                 errors.append(f"{path.name}: missing cost_centers")
@@ -179,6 +188,8 @@ def check_docs_and_hygiene(errors: list[str]) -> None:
         ROOT / "docs" / "focus-taxonomy-and-tagging.md",
         ROOT / "docs" / "governance-iso42001-itil4.md",
         ROOT / "docs" / "field-implementation-patterns.md",
+        ROOT / "docs" / "inference-capacity-planning.md",
+        ROOT / "examples" / "inference_capacity.json",
     ]
     for path in required_files:
         if not path.exists():

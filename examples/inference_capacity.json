@@ -1,0 +1,383 @@
+{
+  "note": "Synthetic demonstration data. Prices, throughput, regions, and traffic are illustrative and are not provider quotes or measurements.",
+  "currency": "USD",
+  "hours_per_month": 730,
+  "target_utilization": 0.75,
+  "high_availability": true,
+  "monthly_budget_usd": 150000,
+  "allowed_locations": [
+    "europe"
+  ],
+  "average_requests_per_second": 15,
+  "scenarios": [
+    {
+      "name": "mixed-peak",
+      "requests_per_second": 25,
+      "prompt_tokens_per_request": 3000,
+      "prompt_cache_hit_fraction": 0.5,
+      "images_per_request": 2,
+      "image_cache_hit_fraction": 0.6,
+      "output_tokens_per_request": 200
+    },
+    {
+      "name": "follow-up-chat",
+      "requests_per_second": 25,
+      "prompt_tokens_per_request": 4000,
+      "prompt_cache_hit_fraction": 0.8,
+      "images_per_request": 2,
+      "image_cache_hit_fraction": 0.9,
+      "output_tokens_per_request": 180
+    },
+    {
+      "name": "long-text",
+      "requests_per_second": 15,
+      "prompt_tokens_per_request": 12000,
+      "prompt_cache_hit_fraction": 0.7,
+      "images_per_request": 0,
+      "image_cache_hit_fraction": 0,
+      "output_tokens_per_request": 300
+    }
+  ],
+  "clouds": [
+    {
+      "provider": "Azure",
+      "region": "azure-eu",
+      "location": "europe",
+      "max_gpus": 200,
+      "transfer_usd_per_million_requests": 1.5,
+      "colocated": {
+        "instance": "gpu-8-combined",
+        "hourly_usd": 28,
+        "gpus": 8,
+        "max_replicas": 20,
+        "units_per_second": {
+          "tokenize": 500000,
+          "encode": 100,
+          "prefill": 24000,
+          "decode": 2800
+        }
+      },
+      "disaggregated": {
+        "tokenize": [
+          {
+            "instance": "cpu-8",
+            "hourly_usd": 0.4,
+            "gpus": 0,
+            "max_replicas": 100,
+            "units_per_second": 150000
+          },
+          {
+            "instance": "cpu-16",
+            "hourly_usd": 0.72,
+            "gpus": 0,
+            "max_replicas": 100,
+            "units_per_second": 290000
+          }
+        ],
+        "encode": [
+          {
+            "instance": "gpu-1-encoder",
+            "hourly_usd": 1.8,
+            "gpus": 1,
+            "max_replicas": 100,
+            "units_per_second": 35
+          },
+          {
+            "instance": "gpu-1-encoder-large",
+            "hourly_usd": 3.4,
+            "gpus": 1,
+            "max_replicas": 100,
+            "units_per_second": 60
+          }
+        ],
+        "prefill": [
+          {
+            "instance": "gpu-4-prefill",
+            "hourly_usd": 14,
+            "gpus": 4,
+            "max_replicas": 100,
+            "units_per_second": 18000
+          },
+          {
+            "instance": "gpu-8-prefill",
+            "hourly_usd": 27,
+            "gpus": 8,
+            "max_replicas": 100,
+            "units_per_second": 37000
+          }
+        ],
+        "decode": [
+          {
+            "instance": "gpu-4-decode",
+            "hourly_usd": 14,
+            "gpus": 4,
+            "max_replicas": 100,
+            "units_per_second": 1800
+          },
+          {
+            "instance": "gpu-8-decode",
+            "hourly_usd": 27,
+            "gpus": 8,
+            "max_replicas": 100,
+            "units_per_second": 3400
+          }
+        ]
+      }
+    },
+    {
+      "provider": "GCP",
+      "region": "gcp-eu",
+      "location": "europe",
+      "max_gpus": 200,
+      "transfer_usd_per_million_requests": 2,
+      "colocated": {
+        "instance": "gpu-8-combined",
+        "hourly_usd": 26.88,
+        "gpus": 8,
+        "max_replicas": 20,
+        "units_per_second": {
+          "tokenize": 500000,
+          "encode": 100,
+          "prefill": 24000,
+          "decode": 2800
+        }
+      },
+      "disaggregated": {
+        "tokenize": [
+          {
+            "instance": "cpu-8",
+            "hourly_usd": 0.38,
+            "gpus": 0,
+            "max_replicas": 100,
+            "units_per_second": 150000
+          },
+          {
+            "instance": "cpu-16",
+            "hourly_usd": 0.69,
+            "gpus": 0,
+            "max_replicas": 100,
+            "units_per_second": 290000
+          }
+        ],
+        "encode": [
+          {
+            "instance": "gpu-1-encoder",
+            "hourly_usd": 1.73,
+            "gpus": 1,
+            "max_replicas": 100,
+            "units_per_second": 35
+          },
+          {
+            "instance": "gpu-1-encoder-large",
+            "hourly_usd": 3.26,
+            "gpus": 1,
+            "max_replicas": 100,
+            "units_per_second": 60
+          }
+        ],
+        "prefill": [
+          {
+            "instance": "gpu-4-prefill",
+            "hourly_usd": 13.44,
+            "gpus": 4,
+            "max_replicas": 100,
+            "units_per_second": 18000
+          },
+          {
+            "instance": "gpu-8-prefill",
+            "hourly_usd": 25.92,
+            "gpus": 8,
+            "max_replicas": 100,
+            "units_per_second": 37000
+          }
+        ],
+        "decode": [
+          {
+            "instance": "gpu-4-decode",
+            "hourly_usd": 13.44,
+            "gpus": 4,
+            "max_replicas": 100,
+            "units_per_second": 1800
+          },
+          {
+            "instance": "gpu-8-decode",
+            "hourly_usd": 25.92,
+            "gpus": 8,
+            "max_replicas": 100,
+            "units_per_second": 3400
+          }
+        ]
+      }
+    },
+    {
+      "provider": "HuaweiCloud",
+      "region": "huawei-eu",
+      "location": "europe",
+      "max_gpus": 20,
+      "transfer_usd_per_million_requests": 1,
+      "colocated": {
+        "instance": "gpu-8-combined",
+        "hourly_usd": 27.44,
+        "gpus": 8,
+        "max_replicas": 20,
+        "units_per_second": {
+          "tokenize": 500000,
+          "encode": 100,
+          "prefill": 24000,
+          "decode": 2800
+        }
+      },
+      "disaggregated": {
+        "tokenize": [
+          {
+            "instance": "cpu-8",
+            "hourly_usd": 0.39,
+            "gpus": 0,
+            "max_replicas": 100,
+            "units_per_second": 150000
+          },
+          {
+            "instance": "cpu-16",
+            "hourly_usd": 0.71,
+            "gpus": 0,
+            "max_replicas": 100,
+            "units_per_second": 290000
+          }
+        ],
+        "encode": [
+          {
+            "instance": "gpu-1-encoder",
+            "hourly_usd": 1.76,
+            "gpus": 1,
+            "max_replicas": 100,
+            "units_per_second": 35
+          },
+          {
+            "instance": "gpu-1-encoder-large",
+            "hourly_usd": 3.33,
+            "gpus": 1,
+            "max_replicas": 100,
+            "units_per_second": 60
+          }
+        ],
+        "prefill": [
+          {
+            "instance": "gpu-4-prefill",
+            "hourly_usd": 13.72,
+            "gpus": 4,
+            "max_replicas": 100,
+            "units_per_second": 18000
+          },
+          {
+            "instance": "gpu-8-prefill",
+            "hourly_usd": 26.46,
+            "gpus": 8,
+            "max_replicas": 100,
+            "units_per_second": 37000
+          }
+        ],
+        "decode": [
+          {
+            "instance": "gpu-4-decode",
+            "hourly_usd": 13.72,
+            "gpus": 4,
+            "max_replicas": 100,
+            "units_per_second": 1800
+          },
+          {
+            "instance": "gpu-8-decode",
+            "hourly_usd": 26.46,
+            "gpus": 8,
+            "max_replicas": 100,
+            "units_per_second": 3400
+          }
+        ]
+      }
+    },
+    {
+      "provider": "Azure",
+      "region": "azure-other",
+      "location": "other",
+      "max_gpus": 200,
+      "transfer_usd_per_million_requests": 1,
+      "colocated": {
+        "instance": "gpu-8-combined",
+        "hourly_usd": 16.8,
+        "gpus": 8,
+        "max_replicas": 20,
+        "units_per_second": {
+          "tokenize": 500000,
+          "encode": 100,
+          "prefill": 24000,
+          "decode": 2800
+        }
+      },
+      "disaggregated": {
+        "tokenize": [
+          {
+            "instance": "cpu-8",
+            "hourly_usd": 0.24,
+            "gpus": 0,
+            "max_replicas": 100,
+            "units_per_second": 150000
+          },
+          {
+            "instance": "cpu-16",
+            "hourly_usd": 0.43,
+            "gpus": 0,
+            "max_replicas": 100,
+            "units_per_second": 290000
+          }
+        ],
+        "encode": [
+          {
+            "instance": "gpu-1-encoder",
+            "hourly_usd": 1.08,
+            "gpus": 1,
+            "max_replicas": 100,
+            "units_per_second": 35
+          },
+          {
+            "instance": "gpu-1-encoder-large",
+            "hourly_usd": 2.04,
+            "gpus": 1,
+            "max_replicas": 100,
+            "units_per_second": 60
+          }
+        ],
+        "prefill": [
+          {
+            "instance": "gpu-4-prefill",
+            "hourly_usd": 8.4,
+            "gpus": 4,
+            "max_replicas": 100,
+            "units_per_second": 18000
+          },
+          {
+            "instance": "gpu-8-prefill",
+            "hourly_usd": 16.2,
+            "gpus": 8,
+            "max_replicas": 100,
+            "units_per_second": 37000
+          }
+        ],
+        "decode": [
+          {
+            "instance": "gpu-4-decode",
+            "hourly_usd": 8.4,
+            "gpus": 4,
+            "max_replicas": 100,
+            "units_per_second": 1800
+          },
+          {
+            "instance": "gpu-8-decode",
+            "hourly_usd": 16.2,
+            "gpus": 8,
+            "max_replicas": 100,
+            "units_per_second": 3400
+          }
+        ]
+      }
+    }
+  ]
+}
